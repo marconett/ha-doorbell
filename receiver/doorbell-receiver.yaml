@@ -24,6 +24,7 @@ ota:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
+  power_save_mode: none
 
 binary_sensor:
   - platform: gpio
@@ -36,3 +37,18 @@ binary_sensor:
         pulldown: true
     filters:
       - delayed_off: 250ms # sender repeats while held; bridge the micro-gaps between code words but release fast so the "dong" follows promptly
+
+debug:
+  update_interval: 60s
+
+text_sensor:
+  - platform: debug
+    reset_reason:
+      name: "Reset Reason"
+
+sensor:
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 60s
+  - platform: uptime
+    name: "Uptime"
